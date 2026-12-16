@@ -1,0 +1,19 @@
+{
+  "id": "/admin",
+  "name": "Kamp Admin",
+  "short_name": "Kamp Admin",
+  "lang": "az",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#475d01",
+  "icons": [
+    {
+      "src": "/img/logo.png",
+      "sizes": "240x240",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

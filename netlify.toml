@@ -1,0 +1,62 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/details.htm"
+  query = { id = ":id" }
+  to = "/places/:id"
+  status = 301
+
+[[redirects]]
+  from = "/index.htm"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/services.htm"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/aboutus.htm"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/galery.htm"
+  to = "/gallery"
+  status = 301
+
+[[redirects]]
+  from = "/hobbi.htm"
+  to = "/hobbies"
+  status = 301
+
+[[redirects]]
+  from = "/login.htm"
+  to = "/login"
+  status = 301
+
+[[redirects]]
+  from = "/singup.htm"
+  to = "/register"
+  status = 301
+
+[[redirects]]
+  from = "/user.htm"
+  to = "/profile"
+  status = 301
+
+[[redirects]]
+  from = "/admin.htm"
+  to = "/admin"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
