@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import LikeButton from '../components/LikeButton'
+import PlaceActions from '../components/PlaceActions'
+import { setTitle } from '../lib/pageMeta'
 import { supabase } from '../lib/supabase'
 import type { Comment } from '../lib/types'
 import { usePlaces } from '../lib/usePlaces'
@@ -28,6 +30,10 @@ export default function Details() {
   useEffect(() => {
     loadComments()
   }, [loadComments])
+
+  useEffect(() => {
+    if (place) setTitle(`${place.name}, ${place.location}`)
+  }, [place])
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -86,6 +92,7 @@ export default function Details() {
             liked={mine.includes(place.id)}
             onToggle={toggleLike}
           />
+          <PlaceActions place={place} />
           <p className="details-text">{place.info}</p>
         </div>
       </div>

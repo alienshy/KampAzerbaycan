@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
+import { applyPageMeta } from './lib/pageMeta'
 import About from './pages/About'
 import Admin from './pages/Admin'
 import Details from './pages/Details'
@@ -16,6 +17,9 @@ import Services from './pages/Services'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  useEffect(() => {
+    applyPageMeta(pathname)
+  }, [pathname])
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else window.scrollTo(0, 0)

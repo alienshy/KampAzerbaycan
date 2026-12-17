@@ -25,7 +25,9 @@ export default function Home() {
   }, [places, counts, query, sort])
 
   const hasLikes = places.some((p) => counts[p.id])
-  const featured = [...places].sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0)).slice(0, 3)
+  const featured = [...places]
+    .sort((a, b) => (hasLikes ? (counts[b.id] ?? 0) - (counts[a.id] ?? 0) : b.id - a.id))
+    .slice(0, 3)
 
   return (
     <>
@@ -97,8 +99,8 @@ export default function Home() {
       {featured.length > 0 && (
         <section className="band">
           <div className="container">
-            <h2>Lüks düşərgə ilə xoşbəxtliyinizi tapın!</h2>
-            <p className="lead">{hasLikes ? 'İstifadəçilərin ən çox bəyəndiyi yerlər' : 'Seçilmiş yerlər'}</p>
+            <h2>{hasLikes ? 'Ən çox bəyənilən yerlər' : 'Yeni əlavə edilən yerlər'}</h2>
+            <p className="lead">{hasLikes ? 'İstifadəçilərin seçimi' : 'Siyahıya son qoşulanlar'}</p>
             <div className="grid">
               {featured.map((place) => (
                 <PlaceCard
